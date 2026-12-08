@@ -1,0 +1,15 @@
+{ "lang": "en", "scenes": [
+ {"type": "intro", "kicker": "Your year with Claude Code", "title": "2026", "subtitle": "Demo data. Run /wrapped for yours."},
+ {"type": "stat", "kicker": "You typed", "value": 7063, "label": "prompts", "caption": "That's 31 per active day. On April 4th you sent 60."},
+ {"type": "heatmap", "kicker": "Your calendar", "title": "226 active days", "caption": "Longest streak: 41 days in a row. Touch grass? Later."},
+ {"type": "stat", "kicker": "You burned", "value": 4399200000, "compact": true, "label": "tokens", "caption": "94 % straight from the cache. Frugal, in a way."},
+ {"type": "bars", "data": "hours", "kicker": "Your clock", "title": "Peak hour: 9 pm", "caption": "Dinner, then deploy. 119 prompts after midnight."},
+ {"type": "bars", "data": "tools", "kicker": "Your toolbox", "title": "Bash did the heavy lifting", "caption": "61,840 tool calls. Four in ten were Bash.", "limit": 6},
+ {"type": "bars", "data": "projects", "kicker": "Where you were", "title": "23 projects", "caption": "The SaaS app won. The game is still a side quest.", "limit": 5},
+ {"type": "quote", "kicker": "Prompt of the year", "text": "ok now make it actually work", "footer": "Sometime in March", "caption": "Short. Honest. Effective."},
+ {"type": "persona", "kicker": "Your coding type", "title": "The Night Shift", "text": "When others log off, you open a new session."},
+ {"type": "outro", "kicker": "That was", "title": "Your 2026", "tiles": [
+   {"value": "7,063", "label": "prompts"}, {"value": "226", "label": "active days"},
+   {"value": "4.4B", "label": "tokens"}, {"value": "41 days", "label": "streak"}],
+  "text": "See you next year. Or tomorrow."}
+]}

@@ -3,4 +3,6 @@ __pycache__/
 *.mp4
 stats.json
 script.json
+!demo/stats.json
+!demo/script.json
 preview/

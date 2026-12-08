@@ -7,11 +7,11 @@ allowed-tools: Bash(python3:*), Bash(python:*), Bash(py:*), Bash(ffmpeg:*), Bash
 # /wrapped – Jahres-Reel
 
 Erstelle ein vertikales Reel (1080×1920, MP4) über das Claude-Code-Jahr des Nutzers.
-Argumente: `$ARGUMENTS` (Jahr, Standard = aktuelles Jahr; `all` = alle Jahre; `--lang en` für Englisch;
+Argumente: `$ARGUMENTS` (Jahr, Standard = aktuelles Jahr; `all` = alle Jahre; `--lang de|en` erzwingt die Sprache;
 `--music <datei>` legt Musik darunter; `--out <pfad>` für den Zielpfad, Standard `./wrapped-<jahr>.mp4`).
 
 Plugin-Ordner: `${CLAUDE_PLUGIN_ROOT}`. Falls diese Variable leer ist oder nicht ersetzt wurde, finde den
-Ordner mit `find ~/.claude/plugins -name render_reel.py -path "*wrapped-reel*"` und nimm dessen übergeordneten
+Ordner mit `find ~/.claude/plugins -name render_reel.py -path "*claude-wrapped*"` und nimm dessen übergeordneten
 Ordner von `scripts/`.
 
 ## Ablauf
@@ -41,7 +41,8 @@ der `python3`-Alias aus dem Microsoft Store öffnet nur den Store. Prüfe mit `-
      Kundennamen, Pfade mit Benutzernamen oder privaten Inhalte. Im Zweifel umschreiben oder weglassen –
      das Video wird geteilt.
    - Der Coding-Typ (persona) soll zur Datenlage passen (Uhrzeiten, Wochentage, Tools, Streak, Projekte).
-   - Sprache: Deutsch (`"lang": "de"`), ausser `--lang en`.
+   - Sprache: die Sprache, in der der Nutzer mit dir schreibt (Deutsch → `"lang": "de"`, sonst `"lang": "en"`
+     und alle Texte auf Englisch). `--lang` hat Vorrang.
 
 4. **Vorschau prüfen**:
    ```
@@ -56,7 +57,7 @@ der `python3`-Alias aus dem Microsoft Store öffnet nur den Store. Prüfe mit `-
    ```
 
 6. Melde kurz: Pfad zum Video, Länge, und 2–3 Highlights aus dem Drehbuch. Tipp: Musik lieber in
-   Instagram/TikTok hinzufügen (lizenzierte Bibliothek).
+   Instagram/TikTok hinzufügen (lizenzierte Bibliothek). Erwähne beim Teilen gern `#ClaudeWrapped`.
 
 ## Drehbuch-Schema (script.json)
 
@@ -75,7 +76,7 @@ Alle Texte sind optional, ausser wo anders angegeben.
 | `quote` | `kicker`, `text` (Pflicht), `footer`, `caption` | „Prompt des Jahres“ o. ä. |
 | `persona` | `kicker`, `title` (Pflicht), `text` | Coding-Typ mit Ringen |
 | `text` | `kicker`, `title`, `text` | freie Textszene (Fun Fact, Roast) |
-| `outro` | `kicker`, `title`, `tiles` (2–6× `{"value": "4’318", "label": "Prompts"}`), `text`, `footer` | Zusammenfassung |
+| `outro` | `kicker`, `title`, `tiles` (2–6× `{"value": "4’318", "label": "Prompts"}`), `text`, `footer` | Zusammenfassung; unten steht immer das Wasserzeichen `@sebaconstrip/claude-wrapped` |
 
 Formatiere Zahlen in `tiles`, `title` und `caption` selbst (Deutsch: `4’318`, `686 Mio.`).
 Modellnamen in `bars`/`models` erscheinen roh (z. B. `claude-opus-4-8`); nutze diese Szene nur, wenn sie

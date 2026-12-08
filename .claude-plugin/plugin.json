@@ -1,18 +1,20 @@
 {
-  "name": "wrapped-reel",
-  "version": "0.1.0",
-  "description": "/wrapped: dein Jahr mit Claude Code als vertikales Reel (MP4, 9:16), mit Drehbuch von Claude.",
+  "name": "claude-wrapped",
+  "version": "0.2.0",
+  "description": "Your year with Claude Code as a 9:16 video reel, Spotify-Wrapped style. Run /wrapped – Claude writes the script, the numbers come from your local history.",
   "author": {
     "name": "SeBaconStrip"
   },
   "license": "MIT",
   "keywords": [
     "wrapped",
+    "claude-wrapped",
     "year-in-review",
     "reel",
     "video",
-    "stats"
+    "stats",
+    "spotify-wrapped"
   ],
-  "homepage": "https://github.com/SeBaconStrip/wrapped-reel",
-  "repository": "https://github.com/SeBaconStrip/wrapped-reel"
+  "homepage": "https://github.com/SeBaconStrip/claude-wrapped",
+  "repository": "https://github.com/SeBaconStrip/claude-wrapped"
 }

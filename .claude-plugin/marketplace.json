@@ -1,14 +1,14 @@
 {
-  "name": "wrapped-reel-marketplace",
+  "name": "claude-wrapped",
   "owner": {
     "name": "SeBaconStrip"
   },
-  "description": "Jahres-Reel für Claude Code (/wrapped)",
+  "description": "Claude Wrapped – your year with Claude Code as a video reel",
   "plugins": [
     {
-      "name": "wrapped-reel",
+      "name": "claude-wrapped",
       "source": "./",
-      "description": "/wrapped: dein Jahr mit Claude Code als vertikales Reel (MP4, 9:16)."
+      "description": "Your year with Claude Code as a 9:16 video reel, Spotify-Wrapped style. Run /wrapped – Claude writes the script, the numbers come from your local history."
     }
   ]
 }

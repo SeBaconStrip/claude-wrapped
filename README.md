@@ -1,54 +1,90 @@
-# wrapped-reel
+# Claude Wrapped
 
-Ein Claude-Code-Plugin: `/wrapped` macht aus deinem Claude-Code-Verlauf ein vertikales Reel
-(1080×1920 MP4, ca. 40 s) im Stil von Spotify Wrapped. Die Zahlen kommen aus einem Skript,
-das Drehbuch (Titel, Witze, Coding-Typ, „Prompt des Jahres“) schreibt Claude selbst.
+**Your year with Claude Code as a 9:16 video reel, Spotify-Wrapped style.**
+One command, about a minute, an MP4 ready for Instagram, TikTok, LinkedIn or X.
 
-## Voraussetzungen
+<p align="center">
+  <img src="docs/demo.gif" width="300" alt="Claude Wrapped demo reel">
+</p>
 
-- Python 3.9+ mit Pillow (`python3 -m pip install --user pillow`)
-- ffmpeg (`brew install ffmpeg`, `winget install Gyan.FFmpeg` bzw. `apt install ffmpeg`)
+The numbers come from your local Claude Code history. The script – titles, jokes, your
+"prompt of the year" and your coding type – is written by Claude itself, so every reel is different.
 
-Unter Windows heisst der Python-Befehl meist `python` statt `python3`.
-
-## Installation
+## Install
 
 In Claude Code:
 
 ```
-/plugin marketplace add SeBaconStrip/wrapped-reel
-/plugin install wrapped-reel@wrapped-reel-marketplace
+/plugin marketplace add SeBaconStrip/claude-wrapped
+/plugin install claude-wrapped@claude-wrapped
 ```
 
-Zum schnellen Testen ohne Installation: `claude --plugin-dir /pfad/zu/wrapped-reel`
-
-## Nutzung
+Then:
 
 ```
-/wrapped                 # aktuelles Jahr
-/wrapped 2025
-/wrapped all --lang en
-/wrapped --music ~/Music/beat.mp3 --out ~/Desktop/wrapped.mp4
+/wrapped
 ```
 
-## Ohne Claude (nur Skripte)
+You need Python 3.9+ with Pillow (`pip install pillow`) and ffmpeg
+(`brew install ffmpeg` · `winget install Gyan.FFmpeg` · `apt install ffmpeg`).
+Claude checks both and tells you what is missing.
+
+## What's in your reel
+
+<p align="center">
+  <img src="docs/scenes.png" alt="Scenes: prompts, calendar heatmap, tokens, hours, tools, projects, prompt of the year, coding type">
+</p>
+
+- **Prompts, sessions, tokens, tool calls** – counted up like a slot machine
+- **Calendar heatmap** – every active day, plus your longest streak
+- **Your clock and your week** – when you really code
+- **Top tools and projects** – Bash, probably
+- **Prompt of the year** – picked by Claude, harmless by design
+- **Your coding type** – Night Shift? Conductor? Weekend Warrior?
+
+## Options
+
+```
+/wrapped                      # current year
+/wrapped 2025                 # a given year
+/wrapped all                  # everything
+/wrapped --lang en            # force English (default: the language you write in)
+/wrapped --music beat.mp3     # lay music under it
+/wrapped --out ~/Desktop/wrapped.mp4
+```
+
+Without Claude, straight from the scripts (with a built-in default script):
 
 ```
 python3 scripts/collect_stats.py --year 2026 --out stats.json
 python3 scripts/render_reel.py --stats stats.json --auto --out wrapped.mp4
 ```
 
-`--auto` nutzt ein eingebautes Standard-Drehbuch. `--preview ordner/` rendert statt des Videos
-ein Standbild pro Szene.
+`--preview folder/` renders one still per scene instead of the video.
 
-## Datenschutz
+## Privacy
 
-Alles läuft lokal. `collect_stats.py` liest `~/.claude/projects/**/*.jsonl` und schreibt nur Zählwerte
-plus bis zu 80 gekürzte Beispiel-Prompts in `stats.json` (damit Claude Themen erkennen kann).
-Gezählt werden nur Prompts, die du selbst geschrieben hast: automatische Nachrichten (geplante Aufgaben,
-Task-Meldungen, Nachrichten anderer Sessions) bleiben draussen.
-Mit `--no-samples` bleiben die Prompts draussen. Prüfe das fertige Video vor dem Teilen.
+Everything runs on your machine. Nothing is uploaded.
 
-## Lizenzen
+`collect_stats.py` reads `~/.claude/projects/**/*.jsonl` and writes counts plus up to 80 shortened
+sample prompts into `stats.json`, so Claude can find your themes. Only prompts you typed yourself
+count – scheduled tasks, task notifications and messages from other sessions are left out.
+Use `--no-samples` to keep prompts out entirely. **Watch the video before you share it**: project
+names show up in the projects chart.
 
-Code: MIT. Schrift: Inter (SIL Open Font License 1.1), siehe `fonts/LICENSE-Inter.txt`.
+## Share it
+
+Post your reel with **#ClaudeWrapped**. The last scene carries a small
+`@sebaconstrip/claude-wrapped` so others can find the plugin.
+
+## Auf Deutsch
+
+`/wrapped` schreibt das Drehbuch in der Sprache, in der du mit Claude schreibst – auf Deutsch also
+auf Deutsch, mit Zahlen wie `4’561` und `19,6 Mrd.`. Erzwingen mit `--lang de`.
+
+## License
+
+Code: MIT. Font: [Inter](https://github.com/rsms/inter) (SIL Open Font License 1.1), see
+`fonts/LICENSE-Inter.txt`. The reel in this README uses made-up demo data (`demo/`).
+
+Claude Wrapped is a community project, not affiliated with Anthropic or Spotify.

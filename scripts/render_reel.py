@@ -24,6 +24,7 @@ except ImportError:
 W, H = 1080, 1920
 FPS = 30
 M = 96  # side margin
+WATERMARK = "@sebaconstrip/claude-wrapped"  # always shown at the bottom of the last scene
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "fonts"
 
@@ -375,7 +376,7 @@ def scene_outro(fr, s, t, pal, ctx):
     fy = y + 80 + ((len(tiles) + 1) // 2) * (th + gap) + 40
     fr.para(s.get("text", ""), "bold", 54, "#ffffff", M, fy, W - 2 * M, t, 1.4)
     if s.get("footer"):
-        fr.text(s["footer"], "medium", 36, "#ffffff90", W / 2, H - 170, t, 1.8, "ma", 0)
+        fr.text(s["footer"], "medium", 36, "#ffffff90", W / 2, H - 240, t, 1.8, "ma", 0)
 
 
 SCENES = {"intro": scene_intro, "stat": scene_stat, "bars": scene_bars,
@@ -416,7 +417,7 @@ def default_script(st):
                    {"value": str(st["sessions"]), "label": "Sessions"},
                    {"value": fmt_num(tok, lang, True), "label": "Tokens"},
                    {"value": f"{st['longest_streak_days']} Tage", "label": "Streak"}],
-         "text": "Bis nächstes Jahr.", "footer": "/wrapped"},
+         "text": "Bis nächstes Jahr."},
     ]}
 
 
@@ -460,6 +461,8 @@ def main():
             bg = Image.blend(bg_at(bgs[i - 1], gt), bg, t / 0.3)
         fr = Frame(bg, exit_a)
         SCENES[s["type"]](fr, s, t, pal, ctx)
+        if i == len(scenes) - 1:
+            fr.text(WATERMARK, "bold", 38, "#ffffffc0", W / 2, H - 150, t, 0.6, "ma", 0)
         # story progress bars
         n, gap = len(scenes), 10
         bw = (W - 2 * 40 - gap * (n - 1)) / n
