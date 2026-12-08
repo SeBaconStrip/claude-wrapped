@@ -1,0 +1,18 @@
+{
+  "name": "wrapped-reel",
+  "version": "0.1.0",
+  "description": "/wrapped: dein Jahr mit Claude Code als vertikales Reel (MP4, 9:16), mit Drehbuch von Claude.",
+  "author": {
+    "name": "SeBaconStrip"
+  },
+  "license": "MIT",
+  "keywords": [
+    "wrapped",
+    "year-in-review",
+    "reel",
+    "video",
+    "stats"
+  ],
+  "homepage": "https://github.com/SeBaconStrip/wrapped-reel",
+  "repository": "https://github.com/SeBaconStrip/wrapped-reel"
+}
