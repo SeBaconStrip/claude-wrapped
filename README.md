@@ -16,7 +16,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add SeBaconStrip/claude-wrapped
-/plugin install claude-wrapped@claude-wrapped
+/plugin install wrapped-reel@sebaconstrip
 ```
 
 Then:

@@ -11,7 +11,7 @@ Argumente: `$ARGUMENTS` (Jahr, Standard = aktuelles Jahr; `all` = alle Jahre; `-
 `--music <datei>` legt Musik darunter; `--out <pfad>` für den Zielpfad, Standard `./wrapped-<jahr>.mp4`).
 
 Plugin-Ordner: `${CLAUDE_PLUGIN_ROOT}`. Falls diese Variable leer ist oder nicht ersetzt wurde, finde den
-Ordner mit `find ~/.claude/plugins -name render_reel.py -path "*claude-wrapped*"` und nimm dessen übergeordneten
+Ordner mit `find ~/.claude/plugins -name render_reel.py -path "*wrapped-reel*"` und nimm dessen übergeordneten
 Ordner von `scripts/`.
 
 ## Ablauf
