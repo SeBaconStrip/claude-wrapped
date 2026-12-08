@@ -1,6 +1,6 @@
 {
   "name": "wrapped-reel",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Your year with Claude Code as a 9:16 video reel, Spotify-Wrapped style. Run /wrapped – Claude writes the script, the numbers come from your local history.",
   "author": {
     "name": "SeBaconStrip"

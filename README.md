@@ -48,7 +48,7 @@ Claude checks both and tells you what is missing.
 /wrapped                      # current year
 /wrapped 2025                 # a given year
 /wrapped all                  # everything
-/wrapped --lang en            # force English (default: the language you write in)
+/wrapped --lang en            # force a language (default: the language of your prompts)
 /wrapped --music beat.mp3     # lay music under it
 /wrapped --out ~/Desktop/wrapped.mp4
 ```
@@ -79,8 +79,8 @@ Post your reel with **#ClaudeWrapped**. The last scene carries a small
 
 ## Auf Deutsch
 
-`/wrapped` schreibt das Drehbuch in der Sprache, in der du mit Claude schreibst – auf Deutsch also
-auf Deutsch, mit Zahlen wie `4’561` und `19,6 Mrd.`. Erzwingen mit `--lang de`.
+`/wrapped` schreibt das Drehbuch in der Sprache, in der du deine Prompts meistens schreibst – bei dir
+also auf Deutsch, mit Zahlen wie `4’561` und `19,6 Mrd.`. Erzwingen mit `--lang de` bzw. `--lang en`.
 
 ## License
 
