@@ -1,10 +1,10 @@
-# Claude Wrapped
+# Wrapped for Claude Code
 
 **Your year with Claude Code as a 9:16 video reel, Spotify-Wrapped style.**
 One command, about a minute, an MP4 ready for Instagram, TikTok, LinkedIn or X.
 
 <p align="center">
-  <img src="docs/demo.gif" width="300" alt="Claude Wrapped demo reel">
+  <img src="docs/demo.gif" width="300" alt="Wrapped for Claude Code – demo reel">
 </p>
 
 The numbers come from your local Claude Code history. The script – titles, jokes, your
@@ -87,4 +87,4 @@ auf Deutsch, mit Zahlen wie `4’561` und `19,6 Mrd.`. Erzwingen mit `--lang de`
 Code: MIT. Font: [Inter](https://github.com/rsms/inter) (SIL Open Font License 1.1), see
 `fonts/LICENSE-Inter.txt`. The reel in this README uses made-up demo data (`demo/`).
 
-Claude Wrapped is a community project, not affiliated with Anthropic or Spotify.
+Wrapped for Claude Code is a community project, not affiliated with Anthropic or Spotify.
